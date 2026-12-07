@@ -670,6 +670,7 @@ const BASE_RESOURCE_PAGES: ResourcePage[] = [
 ];
 
 import { ADC_V2_NEW_PAGES, applyAdcV2Expansions } from "./adcV2ResourceData.ts";
+import { BEAKER_VS_STRAIGHT_TUBE_BONG } from "./beakerVsStraightTubeBong.ts";
 import { CANNABIS_LEGALIZATION_CANADA_TIMELINE } from "./cannabisLegalizationCanadaTimeline.ts";
 import { HOW_OFTEN_TO_CHANGE_BONG_WATER } from "./howOftenToChangeBongWater.ts";
 import { WHAT_IS_A_DOOB_TUBE } from "./whatIsADoobTube.ts";
@@ -723,6 +724,7 @@ const RESOURCE_PAGES_RAW: ResourcePage[] = [
   WHY_IS_SOME_WEED_PURPLE,
   HOW_OFTEN_TO_CHANGE_BONG_WATER,
   WHAT_IS_A_DOOB_TUBE,
+  BEAKER_VS_STRAIGHT_TUBE_BONG,
 ].map(withCannabisLegalizationTimelineLink);
 
 RESOURCE_PAGES_RAW[0].guidesCard = {
@@ -742,7 +744,8 @@ export const RESOURCE_PAGES = SHOW_CIGARETTES
         if (
           (page.path === "/resources/why-is-some-weed-purple" ||
             page.path === "/resources/how-often-to-change-bong-water" ||
-            page.path === "/resources/what-is-a-doob-tube") &&
+            page.path === "/resources/what-is-a-doob-tube" ||
+            page.path === "/resources/beaker-vs-straight-tube-bong") &&
           page.bodyMarkdown
         ) {
           return { ...safe, bodyMarkdown: page.bodyMarkdown };
