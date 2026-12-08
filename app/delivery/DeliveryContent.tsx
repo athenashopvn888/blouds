@@ -7,6 +7,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import BloudsWebChat from "./BloudsWebChat";
 import menu from "./delivery-menu.json";
+import { resolveDeliveryCatalog } from "./deliveryCatalog";
 import styles from "./delivery.module.css";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
 import NearMeFaq from "../components/NearMeFaq";
@@ -59,8 +60,9 @@ function ProductPricing({ product }: { product: Product }) {
   </div>;
 }
 
-export default function DeliveryContent() {
-  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+export default function DeliveryContent({ initialProducts }: { initialProducts?: typeof menu.products }) {
+  const seeded = (initialProducts && initialProducts.length > 0 ? initialProducts : fallbackProducts) as Product[];
+  const [products, setProducts] = useState<Product[]>(seeded);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -82,9 +84,11 @@ export default function DeliveryContent() {
   useEffect(() => {
     const controller = new AbortController();
     fetch("https://milestone-1-demo.vercel.app/api/catalog?store=BLD", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) setProducts(payload.products);
+      .then(async (response) => {
+        let data: Record<string, unknown> | null = null;
+        try { data = await response.json() as Record<string, unknown>; } catch { data = null; }
+        const decided = resolveDeliveryCatalog<Product>({ status: response.status, data, saved: null, snapshot: fallbackProducts });
+        if (decided.source === "live") setProducts(decided.products);
       })
       .catch(() => {});
     return () => controller.abort();
