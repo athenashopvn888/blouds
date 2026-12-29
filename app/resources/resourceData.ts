@@ -672,6 +672,7 @@ const BASE_RESOURCE_PAGES: ResourcePage[] = [
 import { ADC_V2_NEW_PAGES, applyAdcV2Expansions } from "./adcV2ResourceData.ts";
 import { BEAKER_VS_STRAIGHT_TUBE_BONG } from "./beakerVsStraightTubeBong.ts";
 import { CANNABIS_LEGALIZATION_CANADA_TIMELINE } from "./cannabisLegalizationCanadaTimeline.ts";
+import { HOW_MUCH_WATER_TO_PUT_IN_A_BONG } from "./howMuchWaterToPutInABong.ts";
 import { HOW_OFTEN_TO_CHANGE_BONG_WATER } from "./howOftenToChangeBongWater.ts";
 import { WHAT_ARE_TRICHOMES_CHECKLIST } from "./whatAreTrichomesChecklist.ts";
 import { WHAT_IS_A_DOOB_TUBE } from "./whatIsADoobTube.ts";
@@ -727,6 +728,7 @@ const RESOURCE_PAGES_RAW: ResourcePage[] = [
   WHAT_IS_A_DOOB_TUBE,
   BEAKER_VS_STRAIGHT_TUBE_BONG,
   WHAT_ARE_TRICHOMES_CHECKLIST,
+  HOW_MUCH_WATER_TO_PUT_IN_A_BONG,
 ].map(withCannabisLegalizationTimelineLink);
 
 RESOURCE_PAGES_RAW[0].guidesCard = {
@@ -748,7 +750,8 @@ export const RESOURCE_PAGES = SHOW_CIGARETTES
             page.path === "/resources/how-often-to-change-bong-water" ||
             page.path === "/resources/what-is-a-doob-tube" ||
             page.path === "/resources/beaker-vs-straight-tube-bong" ||
-            page.path === "/resources/what-are-trichomes-checklist") &&
+            page.path === "/resources/what-are-trichomes-checklist" ||
+            page.path === "/resources/how-much-water-to-put-in-a-bong") &&
           page.bodyMarkdown
         ) {
           return { ...safe, bodyMarkdown: page.bodyMarkdown };
